@@ -35,7 +35,7 @@ from .policies import (
     budget_decay_policy,
 )
 
-__version__ = "0.2.1"
+__version__ = "0.2.6"
 __author__ = "SuperInstance"
 __license__ = "MIT"
 

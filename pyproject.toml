@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "conservation-enforcer"
-version = "0.2.5"
+version = "0.2.6"
 description = "FLUX bytecode conservation-law enforcement for LLM outputs"
 authors = [{name = "SuperInstance"}]
 license = {text = "MIT"}
@@ -23,7 +23,7 @@ Documentation = "https://github.com/SuperInstance/conservation-enforcer#readme"
 Repository = "https://github.com/SuperInstance/conservation-enforcer"
 
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src", "."]  # the library is in src/, the bot beside it
 include = ["conservation_enforcer*", "github_bot*"]
 
 [project.scripts]

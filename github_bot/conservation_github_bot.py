@@ -24,6 +24,8 @@ This shows that an agent running under conservation constraints actually behaves
 better than one running without them.
 """
 
+from __future__ import annotations  # PyGithub's types are optional
+
 import os
 import json
 import time
@@ -47,7 +49,7 @@ try:
     GITHUB_AVAILABLE = True
 except ImportError:
     GITHUB_AVAILABLE = False
-    print("Warning: PyGitHub not installed. Install with: pip install PyGithub")
+    print("Warning: PyGitHub not installed. Install with: pip install 'conservation-enforcer[github]'")
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
