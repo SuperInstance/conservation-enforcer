@@ -196,13 +196,13 @@ class TestStoreLoadInstructions:
     """The STORE/LOAD instructions must preserve the full register bit pattern."""
 
     def test_store_load_preserves_negative_value(self):
-        # R0 = 5 - 10 = -5 (held as 0xFFFFFFFB in the register file);
+        # R0 = 5 - 10 = -5;
         # STORE R0 -> mem[0]; LOAD R2 <- mem[0]; the loaded bit pattern must
         # match the stored one. Pre-fix this raised struct.error.
         code = bytes([
             int(Op.MOVI),0,5,0,
             int(Op.MOVI),1,10,0,
-            int(Op.ISUB),0,0,1,   # R0 = -5 (0xFFFFFFFB)
+            int(Op.ISUB),0,0,1,   # R0 = -5
             int(Op.MOVI),1,0,0,   # R1 = addr 0
             int(Op.STORE),0,1,    # mem[R1] = R0
             int(Op.MOVI),3,0,0,   # R3 = addr 0
@@ -210,9 +210,8 @@ class TestStoreLoadInstructions:
             int(Op.HALT),
         ])
         vm = VM(); vm.run(code)
-        # Register file stores unsigned 32-bit, so the loaded value is the
-        # unsigned representation of -5.
-        assert vm.regs.get(2) == 0xFFFFFFFB
+        # Registers hold signed 32-bit values since 0.2.3.
+        assert vm.regs.get(2) == -5
         assert vm.regs.get(2) == vm.regs.get(0)
 
 
@@ -304,12 +303,12 @@ class TestLifecycleFixes:
         assert vm.regs.get(2) == 0  # IADD did execute with R0=0, R1=0
 
     def test_movi_sign_extends_negatives(self):
-        # MOVI R0, -1 must sign-extend i16 to i32: -1 → 0xFFFFFFFF.
+        # MOVI R0, -1 must sign-extend i16 to i32: -1 stays -1.
         code = bytes([int(Op.MOVI), 0, 0xFF, 0xFF, int(Op.HALT)])
         vm = VM()
         vm.run(code)
-        assert vm.regs.get(0) == 0xFFFFFFFF, (
-            f"MOVI R0, -1 must give 0xFFFFFFFF; got {vm.regs.get(0)}"
+        assert vm.regs.get(0) == -1, (
+            f"MOVI R0, -1 must give -1 (registers are signed since 0.2.3); got {vm.regs.get(0)}"
         )
 
     def test_movi_min_i16_value(self):
@@ -317,7 +316,7 @@ class TestLifecycleFixes:
         code = bytes([int(Op.MOVI), 0, 0x00, 0x80, int(Op.HALT)])
         vm = VM()
         vm.run(code)
-        assert vm.regs.get(0) == 0xFFFF8000
+        assert vm.regs.get(0) == -32768
 
     def test_movi_max_i16_value(self):
         # MOVI R0, 32767 stays in the positive range (no sign bit set).
@@ -333,8 +332,8 @@ class TestLifecycleFixes:
         code = assemble("MOVI R0, -1\nHALT")
         vm = VM()
         vm.run(code)
-        assert vm.regs.get(0) == 0xFFFFFFFF, (
-            f"Assembler+VM round-trip of MOVI R0, -1 must give 0xFFFFFFFF; "
+        assert vm.regs.get(0) == -1, (
+            f"Assembler+VM round-trip of MOVI R0, -1 must give -1 (registers are signed since 0.2.3); "
             f"got {vm.regs.get(0)}"
         )
 
@@ -363,8 +362,7 @@ n    The VM stores values as unsigned 32-bit. When a negative dividend
         ])
         vm = VM(); vm.run(code)
         result = vm.regs.get(2)
-        expected = (-3) & 0xFFFFFFFF
-        assert result == expected, f"IDIV(-7, 2): got 0x{result:08X}, expected 0x{expected:08X}"
+        assert result == -3, f"IDIV(-7, 2): got {result}, expected -3"
 
     def test_idiv_negative_dividend_even(self):
         # -8 / 2 should be -4 (exact division, truncation == floor here)

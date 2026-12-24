@@ -2,6 +2,17 @@
 
 All notable changes to `conservation-enforcer` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.6] — unreleased
+
+### Fixed
+- **The package contains the current library.** The 0.2.5 files on PyPI carry the 0.2.1 enforcement code, so the fixes listed below for 0.2.2 to 0.2.5 reach installed copies for the first time here. Two change results: registers read back as signed numbers, and `IDIV`/`IMOD` truncate toward zero.
+- A build from a clean checkout left the library out and packed only the bot; `src/` is now included.
+- `conservation-github-bot` starts without PyGithub installed (simulation mode).
+- `__version__` matches the package version, and a test keeps it so.
+
+### Correction
+- The 0.2.4 entry says out-of-range memory access raises `IndexError`, and the 0.2.2 entry says division floors. The code does neither: out-of-range stores are ignored and loads return 0, and division truncates toward zero, as the tests expect.
+
 ## [0.2.5] — 2026-07-20
 
 ### Fixed

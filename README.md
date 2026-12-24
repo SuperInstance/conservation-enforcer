@@ -307,7 +307,7 @@ See [NEXT_HORIZONS.md](NEXT_HORIZONS.md) for the full roadmap including multi-mo
 ### FLUX Runtime
 - [flux-vm](https://github.com/SuperInstance/flux-vm) — Python VM (`pip install flux-vm`)
 - [flux-core](https://github.com/SuperInstance/flux-core) — Rust VM (`cargo add fluxvm`)
-- [flux-js](https://github.com/SuperInstance/flux-js) — JavaScript VM (`npm install flux-js`)
+- [flux-js](https://github.com/SuperInstance/flux-js) — JavaScript VM (not on npm yet)
 - [flux-runtime](https://github.com/SuperInstance/flux-runtime) — Full FLUX runtime (Python)
 
 ### Conservation
